@@ -1,0 +1,133 @@
+/* Paper kit: shared look for the "bank paperwork" panels (lead-owned, read-only for workers).
+   Loaded after tokens.css and app.css. Every panel is a different piece of bank paper on the same
+   cream-and-mint stock: run card = teller's slip, Inputs = deposit slip, Trace = passbook page,
+   Request = withdrawal slip, Guide = bank leaflet, result = teller's receipt with a rubber stamp.
+   Keep it light: fine grain, thin rules, small corner radius, tight paper shadows.
+   No sepia, coffee stains, burnt or torn edges everywhere, no handwriting fonts. */
+
+:root{
+  /* paper stock */
+  --pp-white:#fbf8ef;      /* main sheet paper */
+  --pp-cream:#f6efdc;      /* passbook / receipt paper */
+  --pp-mint:#e7f2e8;       /* deposit-slip security paper */
+  --pp-kraft:#e5d4b0;      /* tags, index tabs, folder card */
+  --pp-kraft-deep:#cbb48a;
+  --pp-ink:#23332d;        /* printed ink */
+  --pp-ink-2:#55665f;
+  --pp-print:#1f6f5c;      /* the bank's green printing ink (headings, form labels, rules) */
+  --pp-rule:rgba(31,111,92,.17);       /* ruled lines */
+  --pp-rule-strong:rgba(31,111,92,.34);
+  --pp-margin:rgba(190,74,58,.42);     /* red margin line of a passbook / ledger */
+  --pp-field:#fffdf6;      /* boxes you write into */
+  --stamp-green:#2c7a4b;
+  --stamp-red:#b8392a;
+  --pp-radius:5px;
+  --pp-shadow:0 1px 0 rgba(35,58,51,.07),0 2px 4px rgba(35,58,51,.10),0 22px 40px -14px rgba(23,70,58,.38);
+  --pp-shadow-lift:0 1px 0 rgba(35,58,51,.07),0 4px 8px rgba(35,58,51,.12),0 30px 54px -16px rgba(23,70,58,.45);
+  --rule-gap:30px;         /* passbook line spacing: table rows should match it */
+
+  /* backdrop behind a centred document */
+  --veil-tint:rgba(22,84,69,.34);
+  --veil-blur:7px;
+
+  /* textures (data URIs) */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch' seed='7'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .40  0 0 0 0 .30  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --fibres:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .05' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .50  0 0 0 0 .38  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --guilloche:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='12'><g fill='none' stroke='%231f6f5c' stroke-width='.7'><path d='M0 6 Q12 0 24 6 T48 6'/><path d='M0 6 Q12 12 24 6 T48 6'/><path d='M0 3 Q12 9 24 3 T48 3' opacity='.55'/><path d='M0 9 Q12 3 24 9 T48 9' opacity='.55'/></g></svg>");
+  --guilloche-faint:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='12'><g fill='none' stroke='%231f6f5c' stroke-opacity='.13' stroke-width='.7'><path d='M0 6 Q12 0 24 6 T48 6'/><path d='M0 6 Q12 12 24 6 T48 6'/></g></svg>");
+  --ink-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='i'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.2'/></filter><rect width='100%' height='100%' filter='url(%23i)'/></svg>");
+}
+
+/* ---------------------------------------------------------------- Paper base */
+.paper{
+  position:relative;color:var(--pp-ink);
+  background-color:var(--pp-white);
+  background-image:var(--grain),var(--fibres);
+  background-blend-mode:multiply;
+  border-radius:var(--pp-radius);
+  box-shadow:var(--pp-shadow);
+}
+.paper--cream{background-color:var(--pp-cream)}
+.paper--mint{background-color:var(--pp-mint)}
+.paper--kraft{background-color:var(--pp-kraft)}
+
+/* Horizontal ruled lines (passbook). Put on the element whose rows should sit on the lines. */
+.paper-ruled{
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--rule-gap) - 1px),var(--pp-rule) calc(var(--rule-gap) - 1px) var(--rule-gap)),var(--grain),var(--fibres);
+}
+/* Red margin line on the left (passbook / ledger). */
+.paper-margin::after{content:"";position:absolute;top:0;bottom:0;left:var(--margin-x,46px);width:0;border-left:1.5px solid var(--pp-margin);pointer-events:none}
+
+/* Fine security-line band (cheques, deposit slips). Use as a header strip or a border band. */
+.guilloche-band{height:12px;background-image:var(--guilloche);background-size:48px 12px;opacity:.5}
+/* Very faint full-sheet security pattern. */
+.paper-security{background-color:var(--pp-mint);background-image:var(--grain),var(--guilloche-faint);background-size:auto,48px 12px}
+
+/* Row of small perforation holes, a little inside the top or bottom edge (tear-off slip). */
+.perf-top::before,.perf-bottom::after{
+  content:"";position:absolute;left:10px;right:10px;height:4px;pointer-events:none;
+  background:radial-gradient(circle,rgba(35,58,51,.30) 1.4px,transparent 1.9px) 0 50%/9px 4px repeat-x;
+}
+.perf-top::before{top:9px}
+.perf-bottom::after{bottom:9px}
+
+/* Receipt torn edge (zig-zag) at the bottom. The mask also cuts box-shadow, so put the shadow
+   on a parent with filter:drop-shadow(...) instead. */
+.zigzag-bottom{
+  --z:7px;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;
+  padding-bottom:calc(var(--z) + 14px);
+}
+
+/* Printed form label: small caps in the bank's green ink. */
+.form-label{font:600 11px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--pp-print)}
+/* A box to write into (inputs on a slip). */
+.form-box{background:var(--pp-field);border:1px solid var(--pp-rule-strong);border-radius:2px;box-shadow:inset 0 1px 0 rgba(35,58,51,.05)}
+
+/* ---------------------------------------------------------------- Rubber stamp */
+.stamp{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:8px 18px 7px;border:3px double currentColor;border-radius:7px;
+  color:var(--stamp-green);font:800 26px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;
+  transform:rotate(var(--stamp-rot,-7deg));
+  -webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask);
+  -webkit-mask-size:160px 160px;mask-size:160px 160px;
+  mix-blend-mode:multiply;opacity:.92;user-select:none;
+}
+.stamp small{font:700 10.5px/1.1 var(--body);letter-spacing:.12em}
+.stamp--red{color:var(--stamp-red)}
+.stamp.stamp-in{animation:stamp-in .42s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes stamp-in{
+  0%{transform:rotate(calc(var(--stamp-rot,-7deg) - 8deg)) scale(1.9);opacity:0}
+  55%{transform:rotate(var(--stamp-rot,-7deg)) scale(.94);opacity:.95}
+  100%{transform:rotate(var(--stamp-rot,-7deg)) scale(1);opacity:.92}
+}
+/* A paper shake when the stamp lands: put .thump on the paper that receives the stamp. */
+.thump{animation:thump .3s .2s ease-out both}
+@keyframes thump{0%{transform:translateY(0)}35%{transform:translateY(3px) scale(.996)}100%{transform:none}}
+
+/* ---------------------------------------------------------------- Centred document + backdrop */
+.veil{
+  position:fixed;inset:0;z-index:20;
+  background:var(--veil-tint);
+  -webkit-backdrop-filter:blur(var(--veil-blur)) saturate(.85);backdrop-filter:blur(var(--veil-blur)) saturate(.85);
+  animation:veil-in .25s ease-out both;
+}
+.veil[hidden]{display:none}
+@keyframes veil-in{from{opacity:0}to{opacity:1}}
+
+.doc-modal{
+  position:fixed;inset:0;z-index:21;display:grid;place-items:center;
+  padding:max(3vh,16px) 16px;pointer-events:none;
+}
+.doc-modal[hidden]{display:none}
+.doc-modal > *{pointer-events:auto;width:min(var(--doc-w,940px),100%);max-height:calc(100vh - 2*max(3vh,16px));animation:doc-in .34s var(--ease) both}
+@keyframes doc-in{from{opacity:0;transform:translateY(18px) rotate(-.4deg)}to{opacity:1;transform:none}}
+
+/* Thin paper scrollbars for scrolling documents */
+.paper-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--pp-rule-strong) transparent}
+
+@media (prefers-reduced-motion: reduce){
+  .stamp.stamp-in,.thump,.veil,.doc-modal > *{animation:none}
+}

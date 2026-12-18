@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault · Banker's Algorithm Presentation (G6)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/paper.css">
+<link rel="stylesheet" href="deck.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+} }
+</script>
+<script type="module" src="deck.js"></script>
+</head>
+<body>
+<div id="bg"></div>
+
+<div class="deck-viewport" id="deckViewport">
+  <main class="stage" id="stage" aria-live="polite">
+    <div class="slides-layer" id="slidesLayer">
+
+      <!-- SLIDE 1: TITLE -->
+      <section class="slide" data-slide="1" data-label="Title" aria-label="Slide 1: Title">
+        <article class="paper slide-sheet s1-sheet">
+          <div class="guilloche-band sheet-band"></div>
+          <div class="s1-grid">
+            <div class="s1-left">
+              <div class="s1-badges">
+                <span class="badge-stamp">OS VISUAL LAB · G6</span>
+                <span class="form-label">BANKER'S VAULT · PRESENTATION</span>
+              </div>
+              <h1 class="s1-title">Vault</h1>
+              <p class="s1-subtitle">Banker’s Algorithm · Deadlock Avoidance Simulator</p>
+              <div class="s1-rule"></div>
+              <div class="s1-meta">
+                <span class="form-label">PRESENTED BY</span>
+                <div class="s1-team">Team Bro X Code</div>
+              </div>
+            </div>
+
+            <div class="s1-right">
+              <div class="paper paper--cream s1-shot-card">
+                <img src="img/step3.jpg" alt="3D Banker's Vault scene showing lockers and vault" class="s1-shot-img">
+                <div class="s1-shot-caption form-label">3D INTERACTIVE BANK · STEP <span class="num">3</span></div>
+              </div>
+              <div class="stamp s1-stamp" style="--stamp-rot:-9deg">
+                SAFE
+                <small>STATE VERIFIED</small>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 2: WHY A BANK? -->
+      <section class="slide" data-slide="2" data-label="Why a bank?" aria-label="Slide 2: Why a bank?">
+        <article class="paper paper-security perf-top slide-sheet s2-sheet">
+          <div class="s2-header">
+            <div>
+              <div class="form-label">FORM G6 · THE BANK ANALOGY</div>
+              <h2 class="slide-h2">Why a bank?</h2>
+            </div>
+            <div class="s2-deadlock-box form-box">
+              <span class="form-label">THE PROBLEM · DEADLOCK</span>
+              <div class="s2-deadlock-line">Processes hold resources and wait for more, forever.</div>
+            </div>
+          </div>
+          <div class="guilloche-band sheet-band-inline"></div>
+
+          <div class="s2-form-grid" id="s2Rows">
+            <!-- Populated cleanly via deck.js so RESOURCE_ICON SVGs are reused directly -->
+          </div>
+
+          <div class="s2-rule-banner paper paper--cream">
+            <span class="form-label">THE BANKER'S RULE</span>
+            <div class="s2-rule-text">“Lend only if everyone can still finish.”</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SLIDE 3: THE SAFETY CHECK -->
+      <section class="slide" data-slide="3" data-label="Safety check" aria-label="Slide 3: The safety check">
+        <div class="s3-layout">
+          <article class="paper paper--cream paper-ruled paper-margin s3-passbook">
+            <div class="s3-passbook-head">
+              <div class="form-label">PASSBOOK · SAFETY ALGORITHM</div>
+              <h2 class="slide-h2 s3-h2">The safety check</h2>
+            </div>
+            <ol class="s3-algo-list">
+              <li class="s3-algo-item">
+                <span class="s3-step-num num">1</span>
+                <span>Start with <b class="mono-term">Work = Available</b>, <b class="mono-term">Finish = false</b></span>
+              </li>
+              <li class="s3-algo-item">
+                <span class="s3-step-num num">2</span>
+                <span>Find a process with <b class="mono-term">Finish = false</b> and <b class="mono-term">Need ≤ Work</b></span>
+              </li>
+              <li class="s3-algo-item">
+                <span class="s3-step-num num">3</span>
+                <span>Lend &amp; reclaim: <b class="mono-term">Work = Work + Allocation</b>, <b class="mono-term">Finish = true</b></span>
+              </li>
+              <li class="s3-algo-item">
+                <span class="s3-step-num num">4</span>
+                <span>Repeat: all finished → <b class="ink-green">SAFE</b>; no progress → <b class="ink-red">UNSAFE</b></span>
+              </li>
+            </ol>
+            <div class="s3-need-box form-box" id="s3NeedBox">
+              <!-- Need = Max - Allocation matrix populated by deck.js -->
+            </div>
+          </article>
+
+          <article class="paper s3-run-sheet">
+            <div class="guilloche-band sheet-band"></div>
+            <div class="s3-run-top">
+              <div>
+                <div class="form-label">LIVE TRACE · TEXTBOOK SAMPLE (<span class="num">5</span> × <span class="num">3</span>)</div>
+                <div class="s3-run-sub">Computed live with <span class="mono-term">safetyTrace()</span></div>
+              </div>
+              <div class="s3-work-panel form-box" id="s3WorkPanel">
+                <!-- Work counters populated by deck.js -->
+              </div>
+            </div>
+
+            <div class="s3-finish-bar" id="s3FinishBar">
+              <!-- Finish checkboxes populated by deck.js -->
+            </div>
+
+            <div class="s3-trace-table" id="s3TraceTable">
+              <!-- Steps populated by deck.js -->
+            </div>
+
+            <div class="s3-run-footer">
+              <div class="s3-seq-box" id="s3SeqBox">
+                <span class="form-label">SAFE SEQUENCE</span>
+                <div class="s3-seq-chips num" id="s3SeqChips"></div>
+              </div>
+              <div class="stamp s3-safe-stamp" id="s3SafeStamp" style="--stamp-rot:-7deg">
+                SAFE
+                <small>ALL FINISHED</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: THE SIMULATOR -->
+      <section class="slide" data-slide="4" data-label="Simulator" aria-label="Slide 4: The simulator">
+        <div class="s4-layout">
+          <div class="s4-collage">
+            <figure class="paper s4-card s4-card-1">
+              <img src="img/zoom.jpg" alt="3D bank scene zoomed on locker P1 comparison card">
+              <figcaption class="form-label">3D ZOOM &amp; COMPARISON CARD</figcaption>
+            </figure>
+            <figure class="paper paper--mint s4-card s4-card-2">
+              <img src="img/inputs.jpg" alt="Deposit slip Inputs sheet">
+              <figcaption class="form-label">DEPOSIT SLIP · INPUTS</figcaption>
+            </figure>
+            <figure class="paper paper--cream s4-card s4-card-3">
+              <img src="img/trace.jpg" alt="Passbook Trace sheet">
+              <figcaption class="form-label">PASSBOOK · TRACE</figcaption>
+            </figure>
+            <figure class="paper paper--cream s4-card s4-card-4">
+              <img src="img/end.jpg" alt="Teller receipt safe result">
+              <figcaption class="form-label">TELLER'S RECEIPT · RESULT</figcaption>
+            </figure>
+          </div>
+
+          <article class="paper paper--cream perf-top s4-checklist-sheet">
+            <div class="form-label">G6 REQUIREMENTS</div>
+            <h2 class="slide-h2 s4-h2">The simulator</h2>
+            <ul class="s4-checklist" id="s4Checklist">
+              <li><span class="s4-tick">✓</span><span>Processes (<span class="num">2–8</span>) and resource types (<span class="num">1–4</span>)</span></li>
+              <li><span class="s4-tick">✓</span><span>Editable Allocation, Max &amp; Available</span></li>
+              <li><span class="s4-tick">✓</span><span><span class="num">Need = Max − Allocation</span> computed live</span></li>
+              <li><span class="s4-tick">✓</span><span>“Check Safe State” button &amp; step controls</span></li>
+              <li><span class="s4-tick">✓</span><span>Step-by-step Work &amp; Finish trace</span></li>
+              <li><span class="s4-tick">✓</span><span>Safe sequence or unsafe explanation</span></li>
+              <li><span class="s4-tick">✓</span><span>Reset and sample data</span></li>
+            </ul>
+            <div class="s4-extras form-box">
+              <span class="form-label">EXTRAS</span>
+              <div>Camera zoom on each locker · Resource-request test · <span class="num">2D</span> fallback</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: TESTED CASES -->
+      <section class="slide" data-slide="5" data-label="Tested cases" aria-label="Slide 5: Tested cases">
+        <div class="s5-layout">
+          <div class="s5-head">
+            <div>
+              <div class="form-label">VERIFIED BY BANKER.JS</div>
+              <h2 class="slide-h2 s5-h2">Tested cases</h2>
+            </div>
+            <div class="paper paper--cream s5-test-badge num">
+              <span class="s5-dot"></span>21 automated tests pass · <code>node tests/banker.test.mjs</code>
+            </div>
+          </div>
+
+          <div class="s5-receipts" id="s5Receipts">
+            <!-- Three zigzag-bottom receipts rendered live by deck.js -->
+          </div>
+
+          <article class="paper s5-requests-strip">
+            <div class="s5-req-title">
+              <div class="form-label">RESOURCE-REQUEST CHECKS (TEXTBOOK)</div>
+              <div class="s5-req-sub">Computed live with <span class="mono-term">requestCheck()</span></div>
+            </div>
+            <div class="s5-req-items" id="s5Requests">
+              <!-- Request checks rendered live by deck.js -->
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: HOW IT'S BUILT · TEAM -->
+      <section class="slide" data-slide="6" data-label="Built &amp; team" aria-label="Slide 6: How it's built and team">
+        <div class="s6-layout">
+          <article class="paper s6-tech-sheet">
+            <div class="guilloche-band sheet-band"></div>
+            <div class="form-label">ARCHITECTURE · NO BUILD STEP</div>
+            <h2 class="slide-h2 s6-h2">How it’s built</h2>
+
+            <div class="s6-stack-grid">
+              <div class="form-box s6-stack-item"><b>Three.js <span class="num">0.170</span></b><span>Painted 3D bank</span></div>
+              <div class="form-box s6-stack-item"><b>Custom GLSL shader</b><span>Gouache + ink outlines</span></div>
+              <div class="form-box s6-stack-item"><b>GSAP <span class="num">3.12</span></b><span>Calm motion</span></div>
+              <div class="form-box s6-stack-item"><b>Vanilla ES modules</b><span>Zero build step</span></div>
+              <div class="form-box s6-stack-item"><b>GitHub Pages</b><span>Static hosting</span></div>
+            </div>
+
+            <div class="s6-flow-wrap">
+              <div class="form-label">MODULE FLOW</div>
+              <div class="s6-flow">
+                <span class="paper paper--cream s6-node"><code>banker.js</code><small>algorithm</small></span>
+                <svg class="s6-arrow-svg" width="48" height="24" viewBox="0 0 48 24" aria-hidden="true">
+                  <line x1="2" y1="12" x2="39" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <polygon points="37,7 46,12 37,17" fill="currentColor"/>
+                </svg>
+                <span class="paper paper--cream s6-node"><code>main.js</code><small>state</small></span>
+                <svg class="s6-branch-svg" width="56" height="196" viewBox="0 0 56 196" aria-hidden="true">
+                  <line x1="2" y1="98" x2="26" y2="98" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="26" y1="44" x2="26" y2="152" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="26" y1="44" x2="47" y2="44" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <polygon points="45,39 54,44 45,49" fill="currentColor"/>
+                  <line x1="26" y1="152" x2="47" y2="152" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <polygon points="45,147 54,152 45,157" fill="currentColor"/>
+                </svg>
+                <span class="s6-branch">
+                  <span class="paper paper--mint s6-node"><code>scene.js</code><small>3D</small></span>
+                  <span class="paper paper--mint s6-node"><code>ui.js</code><small>panels</small></span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="paper paper--cream perf-top s6-team-sheet">
+            <div class="form-label">OS VISUAL LAB · ASSIGNMENT G6</div>
+            <h2 class="slide-h2 s6-h2">Team Bro X Code</h2>
+
+            <table class="s6-team-table">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Roll No.</th>
+                  <th>Contribution</th>
+                </tr>
+              </thead>
+              <tbody id="s6TeamBody">
+                <!-- Populated from TEAM array in deck.js -->
+              </tbody>
+            </table>
+
+            <div class="s6-links-box form-box" id="s6LinksRow"></div>
+
+            <div class="s6-thanks-row">
+              <div class="s6-thanks">Thank you</div>
+              <div class="stamp s6-q-stamp" style="--stamp-rot:-6deg">
+                QUESTIONS<br>WELCOME
+                <small>TEAM BRO X CODE</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom paper index tabs -->
+    <nav class="deck-tabs" id="deckTabs" aria-label="Slide index">
+      <!-- Populated by deck.js from .slide elements -->
+    </nav>
+  </main>
+</div>
+</body>
+</html>

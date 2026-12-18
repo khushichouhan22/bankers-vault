@@ -1,0 +1,10 @@
+{
+  "name": "bankers-vault",
+  "private": true,
+  "type": "module",
+  "description": "Banker's Algorithm deadlock-avoidance simulator (OS Visual Lab, G6). Static site: no build step.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node tests/banker.test.mjs"
+  }
+}
