@@ -4,13 +4,16 @@ import { SAMPLES } from "../js/samples.js";
 import { RESOURCES, RESOURCE_ICON } from "../js/theme.js";
 
 const TEAM = [
-  { name: "Member 1", roll: "Roll no.", part: "Algorithm + tests" },
-  { name: "Member 2", roll: "Roll no.", part: "3D scene" },
-  { name: "Member 3", roll: "Roll no.", part: "UI panels" },
-  { name: "Member 4", roll: "Roll no.", part: "Deck + README" },
+  { name: "Khushi", roll: "—", part: "Algorithm + tests" },
+  { name: "Krish Prajapat", roll: "—", part: "3D scene" },
+  { name: "Kratika Dugaya", roll: "—", part: "UI panels" },
+  { name: "Mayur", roll: "—", part: "Deck + README" },
 ];
 
-const LINKS = { live: "", repo: "" };
+const LINKS = {
+  live: "https://khushichouhan22.github.io/bankers-vault/",
+  repo: "https://github.com/khushichouhan22/bankers-vault",
+};
 
 const STAGE_W = 1920;
 const STAGE_H = 1080;

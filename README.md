@@ -2,8 +2,8 @@
 
 An interactive 3D Banker's Algorithm deadlock-avoidance simulator (OS Visual Lab · Group G6).
 
-- **Live Demo:** `<!-- TODO: paste GitHub Pages URL -->`
-- **Repository:** `<!-- TODO: paste GitHub repository URL -->`
+- **Live Demo:** https://khushichouhan22.github.io/bankers-vault/
+- **Repository:** https://github.com/khushichouhan22/bankers-vault
 
 ## What Is Banker's Algorithm?
 
@@ -145,10 +145,10 @@ PASS: edge case: nobody fits in pass 1 stops after n steps
 
 | Member | Enrollment No. | Contribution |
 |---|---|---|
-| <!-- TODO: name --> | <!-- TODO: enrollment no. --> | <!-- TODO: contribution --> |
-| <!-- TODO: name --> | <!-- TODO: enrollment no. --> | <!-- TODO: contribution --> |
-| <!-- TODO: name --> | <!-- TODO: enrollment no. --> | <!-- TODO: contribution --> |
-| <!-- TODO: name --> | <!-- TODO: enrollment no. --> | <!-- TODO: contribution --> |
+| Khushi | — | Algorithm + tests |
+| Krish Prajapat | — | 3D scene |
+| Kratika Dugaya | — | UI panels |
+| Mayur | — | Deck + README |
 
 ## Credits & Licence
 
