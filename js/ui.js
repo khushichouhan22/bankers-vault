@@ -165,7 +165,7 @@ export function createUI(root, handlers) {
     }
   });
 
-  function renderRunCard({ model, trace, k, isAnimating = false, stepPhase = "verdict", playing, speed, follow = true, is2D = false, sampleName }) {
+  function renderRunCard({ model, trace, k, isAnimating = false, holdingCard = false, stepPhase = "verdict", playing, speed, follow = true, is2D = false, sampleName }) {
     const nSteps = trace.steps.length;
     const resList = RESOURCES.slice(0, model.m);
 
@@ -199,7 +199,7 @@ export function createUI(root, handlers) {
           <div class="finish-chips">${renderFinishChips(model.n, new Array(model.n).fill(false))}</div>
         </div>
       `;
-    } else if (isAnimating || k < nSteps) {
+    } else if (isAnimating || k < nSteps || holdingCard) {
       const stepIdx = isAnimating ? k : k - 1;
       const step = trace.steps[stepIdx];
       const checking = isAnimating && stepPhase === "checking";
@@ -365,7 +365,7 @@ export function createUI(root, handlers) {
 
     // Update controls without recreating buttons
     btnPrev.disabled = !isAnimating && k <= 0;
-    btnNext.disabled = !isAnimating && k >= nSteps;
+    btnNext.disabled = !isAnimating && k >= nSteps && !holdingCard;
     btnPlayPause.textContent = playing ? "Pause" : "Play";
     btnPlayPause.disabled = !isAnimating && k >= nSteps && !playing;
     btnRestart.disabled = !isAnimating && k === 0 && !playing;

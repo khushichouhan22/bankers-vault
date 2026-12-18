@@ -93,6 +93,7 @@ async function init() {
     stepPhase: "verdict",
     playing: false,
     isAnimating: false,
+    holdingCard: false,
     speed: 1,
     follow: readFollowPref(reducedMotion),
     activeSheet: null,
@@ -160,6 +161,7 @@ async function init() {
 
   function stopAnimationsAndPlayback({ snap = true } = {}) {
     state.playing = false;
+    state.holdingCard = false;
     runToken += 1;
     clearPhaseTimer();
     if (state.isAnimating) {
@@ -244,6 +246,7 @@ async function init() {
       isAnimating: state.isAnimating,
       stepPhase: state.stepPhase,
       playing: state.playing,
+      holdingCard: state.holdingCard,
       speed: state.speed,
       follow: state.follow,
       is2D,
@@ -389,6 +392,10 @@ async function init() {
     if (nextSheet) {
       hideVerdict();
       pausePlayback();
+      if (state.holdingCard) {
+        state.holdingCard = false;
+        scene.showSnapshot(state.k);
+      }
       state.activeSheet = nextSheet;
       syncFollow();
       renderCard();
@@ -474,6 +481,13 @@ async function init() {
       }
       return;
     }
+    if (state.holdingCard && state.k >= state.trace.steps.length) {
+      state.holdingCard = false;
+      scene.showSnapshot(state.k);
+      renderAll();
+      showVerdict();
+      return;
+    }
     if (state.k >= state.trace.steps.length) return;
 
     hideVerdict();
@@ -481,6 +495,9 @@ async function init() {
       state.activeSheet = null;
     }
     syncFollow();
+
+    const wasHolding = state.holdingCard;
+    state.holdingCard = false;
 
     const myToken = ++runToken;
     const k = state.k;
@@ -497,15 +514,17 @@ async function init() {
       renderCard();
     }, getBeatMs());
 
-    await scene.playStep(k);
+    await scene.playStep(k, { holdCard: true, keepCamera: wasHolding });
     clearPhaseTimer();
     if (myToken !== runToken) return;
 
+    const cardHeld = !is2D && effectiveFollow();
     state.isAnimating = false;
     state.k = k + 1;
     state.stepPhase = "verdict";
+    state.holdingCard = cardHeld;
     renderAll();
-    if (state.k === state.trace.steps.length) {
+    if (!cardHeld && state.k === state.trace.steps.length) {
       showVerdict();
     }
   }
@@ -513,6 +532,7 @@ async function init() {
   function startCheckSafeState() {
     if (state.playing) return;
     hideVerdict();
+    state.holdingCard = false;
     if (state.isAnimating) {
       const nextK = Math.min(state.trace.steps.length, state.k + 1);
       stopAnimationsAndPlayback({ snap: true });
@@ -581,6 +601,9 @@ async function init() {
     },
     onToggleFollow: () => {
       state.follow = !state.follow;
+      if (!state.follow && state.holdingCard) {
+        state.holdingCard = false;
+      }
       writeFollowPref(state.follow);
       syncFollow();
       renderCard();

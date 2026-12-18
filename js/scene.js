@@ -956,11 +956,22 @@ export async function createVaultScene({ canvas, tagLayer, reducedMotion = false
     }
   }
 
-  function showSnapshot(k) {
+  function showSnapshot(k, { keepCamera = false } = {}) {
     if (!model || !trace) return;
     unfreeze();
     if (activeStep) cancel();
-    resetCameraToOverview();
+    if (keepCamera) {
+      focusedPid = -1;
+      clearComparisonCard();
+      for (const t of lockerTags) {
+        if (t) {
+          gsap.killTweensOf(t.el);
+          t.el.style.opacity = "1";
+        }
+      }
+    } else {
+      resetCameraToOverview();
+    }
 
     const totalSteps = trace.steps.length;
     const snap = Math.max(0, Math.min(totalSteps, k | 0));
@@ -1036,7 +1047,8 @@ export async function createVaultScene({ canvas, tagLayer, reducedMotion = false
     }
     if (activeStep) cancel();
 
-    showSnapshot(k);
+    const holdCard = Boolean(opts.holdCard);
+    showSnapshot(k, { keepCamera: Boolean(opts.keepCamera) });
 
     const step = trace.steps[k];
     const pid = step.pid;
@@ -1380,7 +1392,9 @@ export async function createVaultScene({ canvas, tagLayer, reducedMotion = false
           setVaultTag(step.workAfter);
         }, null, returnEnd + d(0.02));
 
-        addZoomOutToOverview(returnEnd + d(0.02), 0.62);
+        if (!holdCard) {
+          addZoomOutToOverview(returnEnd + d(0.02), 0.62);
+        }
 
         if (isLastStep && trace.safe) {
           const homePos = worldToLocalInWorld(vault.getClerkHomePos());
@@ -1422,7 +1436,7 @@ export async function createVaultScene({ canvas, tagLayer, reducedMotion = false
             spawnConfetti(vaultTop, 36);
           }, null, celebrateAt);
           tl.to({}, { duration: d(1.15) }, celebrateAt);
-        } else {
+        } else if (!holdCard) {
           tl.to({}, { duration: useFollow ? d(0.68) : d(0.38) }, returnEnd + d(0.02));
         }
       } else {
@@ -1440,10 +1454,14 @@ export async function createVaultScene({ canvas, tagLayer, reducedMotion = false
         tl.add(clerk.headShake(d(0.1), { kill: false }), decisionTime);
         tl.add(showLockerNote(pid, formatShortNote(shortList), false, false, { duration: d(0.25), kill: false }), decisionTime);
 
-        const holdEnd = decisionTime + d(1.05);
-        addZoomOutToOverview(holdEnd, 0.62);
+        const holdEnd = decisionTime + d(holdCard ? 0.55 : 1.05);
+        if (!holdCard) {
+          addZoomOutToOverview(holdEnd, 0.62);
+        }
 
-        if (!isLastStep) {
+        if (holdCard) {
+          tl.to({}, { duration: d(0.08) }, holdEnd);
+        } else if (!isLastStep) {
           tl.call(() => {
             setLockerTag(pid, "idle", "Waiting");
           }, null, holdEnd);
