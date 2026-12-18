@@ -1235,6 +1235,40 @@ html, body {
   color: #fff;
 }
 
+.deck-pdf-fab {
+  position: absolute;
+  right: 52px;
+  bottom: 18px;
+  z-index: 10;
+  height: 58px;
+  padding: 0 24px;
+  border: 1.5px solid var(--pp-print);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pp-print);
+  font: 700 20px/1 var(--body);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.deck-pdf-fab:hover:not(:disabled) {
+  background: var(--pp-print);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.deck-pdf-fab:focus-visible {
+  outline: 2px solid var(--pp-print);
+  outline-offset: 2px;
+}
+
+.deck-pdf-fab:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .deck-tab {
     transition: none;

@@ -3,6 +3,7 @@ import { SAMPLES, blankState } from "./samples.js";
 import { createFallback2DScene } from "./fallback2d.js";
 import { createUI } from "./ui.js";
 import { createVerdict } from "./ui-verdict.js";
+import { downloadProjectPdf } from "./project-pdf.js";
 
 const FOLLOW_STORAGE_KEY = "bankers-vault.follow";
 
@@ -589,6 +590,21 @@ async function init() {
     },
     onCloseSheet: () => {
       selectSheet(null);
+    },
+    onDownloadPdf: async (btn) => {
+      if (!btn || btn.disabled) return;
+      const labelEl = btn.querySelector("span");
+      const prevText = labelEl ? labelEl.textContent : "";
+      btn.disabled = true;
+      if (labelEl) labelEl.textContent = "Generating PDF…";
+      try {
+        await downloadProjectPdf({ state, scene });
+      } catch (err) {
+        console.error("Project PDF generation failed:", err);
+      } finally {
+        btn.disabled = false;
+        if (labelEl) labelEl.textContent = prevText || "Project PDF";
+      }
     },
   });
 

@@ -71,7 +71,7 @@ html, body {
   right: 16px;
   top: 16px;
   width: 408px;
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh - 82px);
   overflow-y: auto;
   scrollbar-width: none;
   display: flex;
@@ -1627,7 +1627,7 @@ html, body {
 
   .dock-wrap {
     left: 10px;
-    right: 10px;
+    right: 140px;
     bottom: 8px;
     justify-content: flex-start;
     transform: none;
@@ -1683,6 +1683,53 @@ html, body {
   .locker-2d-slots .slot {
     width: 13px;
     height: 13px;
+  }
+}
+
+/* --------------------------------------------- Bottom-right Project PDF Button */
+#btnProjectPdf.pdf-fab {
+  position: fixed;
+  z-index: 5;
+  right: 16px;
+  bottom: 14px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--pp-print);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pp-print);
+  font: 700 13.5px/1 var(--body);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease), background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+#btnProjectPdf.pdf-fab:hover:not(:disabled) {
+  background: var(--pp-print);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+#btnProjectPdf.pdf-fab:focus-visible {
+  outline: 2px solid var(--pp-print);
+  outline-offset: 2px;
+}
+
+#btnProjectPdf.pdf-fab:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+@media (max-width: 900px) {
+  #btnProjectPdf.pdf-fab {
+    right: 10px;
+    bottom: 8px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    gap: 6px;
   }
 }
 

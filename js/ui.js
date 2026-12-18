@@ -91,6 +91,15 @@ export function createUI(root, handlers) {
       </nav>
     </div>
 
+    <button type="button" class="paper paper--cream pdf-fab" id="btnProjectPdf" title="Download complete project report as PDF" aria-label="Download full project PDF">
+      <svg class="pdf-fab-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/>
+        <path d="m7 10 5 5 5-5"/>
+        <path d="M5 20h14"/>
+      </svg>
+      <span>Project PDF</span>
+    </button>
+
     <div class="veil" id="sheetVeil" hidden></div>
     <section class="doc-modal" id="sheetWrap" role="dialog" aria-modal="true" aria-label="Dialog" tabindex="-1" hidden></section>
     <div id="verdictWrap"></div>
@@ -107,6 +116,7 @@ export function createUI(root, handlers) {
   const btnFollow = root.querySelector("#btnFollow");
   const legendEl = root.querySelector("#legend");
   const dockEl = root.querySelector("#dock");
+  const btnProjectPdf = root.querySelector("#btnProjectPdf");
   const sheetVeil = root.querySelector("#sheetVeil");
   const sheetWrap = root.querySelector("#sheetWrap");
   const verdictWrap = root.querySelector("#verdictWrap");
@@ -118,6 +128,7 @@ export function createUI(root, handlers) {
   btnNext.addEventListener("click", handlers.onNext);
   btnRestart.addEventListener("click", handlers.onRestart);
   btnFollow.addEventListener("click", handlers.onToggleFollow);
+  btnProjectPdf.addEventListener("click", () => handlers.onDownloadPdf?.(btnProjectPdf));
 
   root.querySelectorAll(".speed-btn[data-speed]").forEach((btn) => {
     btn.addEventListener("click", () => handlers.onSpeed(Number(btn.dataset.speed)));
@@ -429,6 +440,7 @@ export function createUI(root, handlers) {
       runCard,
       legend: legendEl,
       dock: dockEl,
+      btnProjectPdf,
       sheetVeil,
       sheetWrap,
       verdictWrap,

@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { computeNeed, safetyTrace, requestCheck } from "../js/banker.js";
 import { SAMPLES } from "../js/samples.js";
 import { RESOURCES, RESOURCE_ICON } from "../js/theme.js";
+import { downloadProjectPdf } from "../js/project-pdf.js";
 
 const TEAM = [
   { name: "Khushi", roll: "—", part: "Algorithm + tests" },
@@ -713,3 +714,22 @@ buildSlide5();
 buildSlide6();
 buildTabs();
 showSlideImmediate(currentSlide);
+
+const deckPdfBtn = document.getElementById("btnDeckProjectPdf");
+if (deckPdfBtn) {
+  deckPdfBtn.addEventListener("click", async () => {
+    if (deckPdfBtn.disabled) return;
+    const label = deckPdfBtn.querySelector("span");
+    const prev = label ? label.textContent : "";
+    deckPdfBtn.disabled = true;
+    if (label) label.textContent = "Generating PDF…";
+    try {
+      await downloadProjectPdf();
+    } catch (err) {
+      console.error("Project PDF generation failed:", err);
+    } finally {
+      deckPdfBtn.disabled = false;
+      if (label) label.textContent = prev || "Project PDF";
+    }
+  });
+}

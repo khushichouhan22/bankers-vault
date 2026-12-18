@@ -1778,6 +1778,26 @@ export async function createVaultScene({ canvas, tagLayer, reducedMotion = false
     renderer.dispose();
   }
 
+  function captureImage() {
+    if (disposed) return null;
+    try {
+      applyCameraState();
+      world.updateMatrixWorld(true);
+      renderer.render(threeScene, camera);
+      const out = document.createElement("canvas");
+      out.width = canvas.width || 1280;
+      out.height = canvas.height || 720;
+      const ctx = out.getContext("2d");
+      if (!ctx) return null;
+      ctx.fillStyle = "#d8efe3";
+      ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(canvas, 0, 0, out.width, out.height);
+      return out.toDataURL("image/jpeg", 0.9);
+    } catch {
+      return null;
+    }
+  }
+
   return {
     setModel,
     showSnapshot,
@@ -1786,6 +1806,7 @@ export async function createVaultScene({ canvas, tagLayer, reducedMotion = false
     setInsets,
     setFollow,
     cancel,
+    captureImage,
     dispose,
   };
 }
